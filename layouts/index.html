@@ -1,0 +1,8 @@
+{{ define "main" }}
+  {{- $posts := where site.RegularPages "Section" "posts" -}}
+  {{- if gt (len $posts) 0 }}
+    {{ partial "entry-list.html" (dict "pages" $posts "label" "Recent writing") }}
+  {{- else }}
+    <p class="quiet-note">Nothing written yet.</p>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,31 @@
+baseURL = 'https://lairizzle.com/'
+locale = 'en-CA'
+title = 'lairizzle.com'
+
+[params]
+  description = 'It used to be fun.'
+  subtitle = 'A Hollow Husk'
+  author = ''
+  dateFormat = '2 January 2006'
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 1
+  [[menus.main]]
+    name = 'Archive'
+    pageRef = '/posts'
+    weight = 2
+  [[menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 3
+
+[permalinks]
+  posts = '/:year/:month/:slug/'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false

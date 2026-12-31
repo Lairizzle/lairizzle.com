@@ -1,0 +1,20 @@
+{{- $pages := .pages -}}
+<section class="entry-list" aria-label="{{ .label }}">
+  {{- range $pages.ByDate.Reverse }}
+    <article class="entry">
+      <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format (site.Params.dateFormat | default "2 January 2006") }}
+      </time>
+      <h2 class="entry-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      {{- with .Description }}
+        <p class="entry-summary">{{ . }}</p>
+      {{- else }}
+        {{- with .Summary }}
+          <p class="entry-summary">{{ . | plainify | truncate 180 }}</p>
+        {{- end }}
+      {{- end }}
+    </article>
+  {{- end }}
+</section>

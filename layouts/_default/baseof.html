@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "en-CA" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- with .Description | default site.Params.description }}
+    <meta name="description" content="{{ . }}">
+  {{- end }}
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{- with resources.Get "css/main.css" }}
+    {{- $style := . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  {{- end }}
+  {{- with .OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+  {{- end }}
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      {{- with site.Params.subtitle }}
+        <p class="site-subtitle">{{ . }}</p>
+      {{- end }}
+      <nav class="site-nav" aria-label="Main navigation">
+        {{- range site.Menus.main }}
+          <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+        <a href="{{ "index.xml" | relURL }}">RSS</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer">
+      <span>Made slowly.</span>
+      <span>{{ now.Year }}</span>
+    </footer>
+  </div>
+</body>
+</html>
